@@ -1,0 +1,9 @@
+<div class="flight-summary">
+  <p>
+    <strong>Flight #<%= flight.id %></strong>:
+    <%= flight.departure_airport.label %> &rarr; <%= flight.arrival_airport.label %>
+  </p>
+  <p>
+    Departs <%= l(flight.start_time, format: :long) %>, flight time <%= flight.duration_text %>
+  </p>
+</div>

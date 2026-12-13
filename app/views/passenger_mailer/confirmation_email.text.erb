@@ -1,0 +1,11 @@
+You're booked, <%= @passenger.name %>!
+
+Here are the details of your one-way flight:
+
+From: <%= @flight.departure_airport.label %>
+To: <%= @flight.arrival_airport.label %>
+Departs: <%= l(@flight.start_time, format: :long) %>
+Flight time: <%= @flight.duration_text %>
+Booking reference: #<%= @passenger.booking.id %>
+
+Have a good trip!

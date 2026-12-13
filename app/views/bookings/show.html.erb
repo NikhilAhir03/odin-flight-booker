@@ -1,0 +1,14 @@
+<% content_for :title, "Booking ##{@booking.id}" %>
+
+<h1>Booking #<%= @booking.id %></h1>
+
+<%= render "flight_summary", flight: @booking.flight %>
+
+<h2>Passengers</h2>
+<ul id="passengers">
+  <% @booking.passengers.each do |passenger| %>
+    <li><%= passenger.name %> (<%= passenger.email %>)</li>
+  <% end %>
+</ul>
+
+<%= link_to "Book another flight", root_path %>

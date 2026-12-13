@@ -1,0 +1,35 @@
+<% content_for :title, "Passenger details" %>
+
+<h1>Who is flying?</h1>
+
+<%= render "flight_summary", flight: @flight %>
+
+<%= form_with model: @booking do |form| %>
+  <% if @booking.errors.any? %>
+    <div class="alert">
+      <ul>
+        <% @booking.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form.hidden_field :flight_id %>
+
+  <%= form.fields_for :passengers do |passenger_form| %>
+    <fieldset>
+      <legend>Passenger <%= passenger_form.index + 1 %></legend>
+      <div class="field">
+        <%= passenger_form.label :name %>
+        <%= passenger_form.text_field :name %>
+      </div>
+      <div class="field">
+        <%= passenger_form.label :email %>
+        <%= passenger_form.email_field :email %>
+      </div>
+    </fieldset>
+  <% end %>
+
+  <%= form.submit "Book flight" %>
+<% end %>

@@ -1,0 +1,17 @@
+morning:
+  departure_airport: sfo
+  arrival_airport: jfk
+  start_time: <%= 1.day.from_now.change(hour: 8).to_fs(:db) %>
+  duration: 330
+
+evening:
+  departure_airport: sfo
+  arrival_airport: jfk
+  start_time: <%= 1.day.from_now.change(hour: 18).to_fs(:db) %>
+  duration: 330
+
+return_trip:
+  departure_airport: jfk
+  arrival_airport: sfo
+  start_time: <%= 2.days.from_now.change(hour: 9).to_fs(:db) %>
+  duration: 375

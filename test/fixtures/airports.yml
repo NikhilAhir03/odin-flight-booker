@@ -1,0 +1,7 @@
+sfo:
+  code: SFO
+  city: San Francisco
+
+jfk:
+  code: JFK
+  city: New York
